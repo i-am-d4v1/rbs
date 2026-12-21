@@ -18,32 +18,45 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # full history, so pull --rebase works when the repo changed during a run
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - run: pip install -r requirements.txt
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Watch for new users
         run: python retrobrick_watch.py
         env:
           WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           RUN_SECONDS: "21000"   # 5h50m, leaves margin before the 6h hard limit
+          PUSH_STATE: "1"        # the script commits and pushes last_id.json after every change
 
       - name: Save state
         if: always()
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add last_id.json
-          git diff --cached --quiet || (git commit -m "update last_id" && git push)
+          git diff --cached --quiet || git commit -m "state: end of run"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash -q && git push -q; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 3))
+          done
+          echo "::error::Could not push last_id.json"
+          exit 1
 
       - name: Start next run
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          last=$(python -c "import json;print(json.load(open('last_id.json'))['last_id'])")
-          if [ "$last" -lt 260 ]; then gh workflow run watch.yml; fi
+          cont=$(python -c "import json;s=json.load(open('last_id.json'));print('yes' if s['last_id'] < 260 or s.get('pending') else 'no')")
+          if [ "$cont" = "yes" ]; then gh workflow run watch.yml; fi
