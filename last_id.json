@@ -1,13 +1,4 @@
 {
  "last_id": 153,
- "pending": [
-  {
-   "id": 153,
-   "username": "Mike Ehrmantraut",
-   "registered": "2026-12-22T17:18:13.152Z",
-   "detected": 1797959900,
-   "since": 1797959900,
-   "message_id": "1584983443324936364"
-  }
- ]
+ "pending": []
 }
