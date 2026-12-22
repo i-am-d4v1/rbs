@@ -1,13 +1,4 @@
 {
  "last_id": 142,
- "pending": [
-  {
-   "id": 142,
-   "username": "lilliana",
-   "registered": "2026-12-22T03:11:03.816Z",
-   "detected": 1797909064,
-   "since": 1797909064,
-   "message_id": "1584770222559068192"
-  }
- ]
+ "pending": []
 }
