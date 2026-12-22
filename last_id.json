@@ -1,4 +1,13 @@
 {
- "last_id": 140,
- "pending": []
+ "last_id": 141,
+ "pending": [
+  {
+   "id": 141,
+   "username": "kilo",
+   "registered": "2026-12-22T02:33:54.577Z",
+   "detected": 1797906836,
+   "since": 1797906836,
+   "message_id": "1584760878220185733"
+  }
+ ]
 }
