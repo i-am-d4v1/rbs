@@ -1,13 +1,4 @@
 {
  "last_id": 151,
- "pending": [
-  {
-   "id": 151,
-   "username": "kristoffer",
-   "registered": "2026-12-22T16:01:45.378Z",
-   "detected": 1797955307,
-   "since": 1797955307,
-   "message_id": "1584964179964469362"
-  }
- ]
+ "pending": []
 }
