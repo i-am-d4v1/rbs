@@ -1,4 +1,13 @@
 {
- "last_id": 160,
- "pending": []
+ "last_id": 161,
+ "pending": [
+  {
+   "id": 161,
+   "username": "SakuranoKoya",
+   "registered": "2026-12-23T05:07:42.725Z",
+   "detected": 1798002465,
+   "since": 1798002465,
+   "message_id": "1585161975707471959"
+  }
+ ]
 }
