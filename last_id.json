@@ -1,13 +1,4 @@
 {
  "last_id": 168,
- "pending": [
-  {
-   "id": 168,
-   "username": "Backgammon",
-   "registered": "2026-12-29T02:54:27.727Z",
-   "detected": 1798512873,
-   "since": 1798512873,
-   "message_id": "1587302780299903193"
-  }
- ]
+ "pending": []
 }
